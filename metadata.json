@@ -1,0 +1,6 @@
+{
+  "name": "Nguyễn Minh Huy – Cá Ino / InoYasha",
+  "description": "Artist Profile và trình quản lý nội dung cho Nguyễn Minh Huy (Cá Ino / InoYasha).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
