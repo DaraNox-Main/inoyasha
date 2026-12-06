@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, Play, X } from 'lucide-react';
 import { GalleryExhibit } from '../types/profile';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface GalleryFortuneCardProps {
   exhibit: GalleryExhibit;
@@ -328,7 +329,7 @@ export const GalleryExhibitCard: React.FC<GalleryExhibitCardProps> = ({
               <video
                 ref={videoRef}
                 key={currentItem.id}
-                src={currentItem.url}
+                src={resolveAssetUrl(currentItem.url)}
                 controls
                 autoPlay
                 playsInline
@@ -338,7 +339,7 @@ export const GalleryExhibitCard: React.FC<GalleryExhibitCardProps> = ({
             ) : (
               <img
                 key={currentItem.id}
-                src={currentItem.url}
+                src={resolveAssetUrl(currentItem.url)}
                 alt={currentItem.caption || exhibit.title}
                 referrerPolicy="no-referrer"
                 onClick={() => onOpenLightbox(exhibit, safeIndex)}
@@ -410,7 +411,7 @@ export const GalleryExhibitCard: React.FC<GalleryExhibitCardProps> = ({
                     {item.type === 'video' ? (
                       <div className="w-full h-full bg-[#112c29] relative flex items-center justify-center">
                         <video
-                          src={item.url}
+                          src={resolveAssetUrl(item.url)}
                           muted
                           playsInline
                           preload="metadata"
@@ -422,7 +423,7 @@ export const GalleryExhibitCard: React.FC<GalleryExhibitCardProps> = ({
                       </div>
                     ) : (
                       <img
-                        src={item.url}
+                        src={resolveAssetUrl(item.url)}
                         alt={item.caption || `Ảnh ${idx + 1}`}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"

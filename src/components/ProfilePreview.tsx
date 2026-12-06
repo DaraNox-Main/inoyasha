@@ -3,6 +3,7 @@ import { X, Plus, Image as ImageIcon, ChevronLeft, ChevronRight, ExternalLink } 
 import { ArtistProfileData, GalleryExhibit, GallerySlot, SectionId } from '../types/profile';
 import { ArtistIcon } from './ArtistIcons';
 import { GalleryExhibitCard, GalleryFortuneCard } from './GalleryExhibitCard';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface ProfilePreviewProps {
   data: ArtistProfileData;
@@ -397,7 +398,7 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = ({
                                 {slot.imageUrl ? (
                                   <>
                                     <img
-                                      src={slot.imageUrl}
+                                      src={resolveAssetUrl(slot.imageUrl)}
                                       alt={slot.caption || c.title || grp.title}
                                       referrerPolicy="no-referrer"
                                       className="w-full h-full object-cover rounded-[2px] block"
@@ -501,7 +502,7 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = ({
             </div>
             <div className="bg-black/50 flex items-center justify-center max-h-[75vh]">
               <img
-                src={lightbox.slot.imageUrl}
+                src={resolveAssetUrl(lightbox.slot.imageUrl)}
                 alt={lightbox.slot.caption || lightbox.caseTitle || lightbox.groupTitle}
                 referrerPolicy="no-referrer"
                 className="max-h-[75vh] w-auto object-contain"
@@ -585,7 +586,7 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = ({
               {lightbox.exhibit.media[lightbox.index].type === 'video' ? (
                 <video
                   key={lightbox.exhibit.media[lightbox.index].id}
-                  src={lightbox.exhibit.media[lightbox.index].url}
+                  src={resolveAssetUrl(lightbox.exhibit.media[lightbox.index].url)}
                   controls
                   autoPlay
                   playsInline
@@ -594,7 +595,7 @@ export const ProfilePreview: React.FC<ProfilePreviewProps> = ({
               ) : (
                 <img
                   key={lightbox.exhibit.media[lightbox.index].id}
-                  src={lightbox.exhibit.media[lightbox.index].url}
+                  src={resolveAssetUrl(lightbox.exhibit.media[lightbox.index].url)}
                   alt={lightbox.exhibit.media[lightbox.index].caption || lightbox.exhibit.title}
                   referrerPolicy="no-referrer"
                   className="max-h-[75vh] w-auto object-contain"

@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
-const BGM_SRC = '/assets/aistudio/Remake_Beat_con_co_e0cc30d4.mp3';
+const BGM_SRC = resolveAssetUrl('/assets/aistudio/Remake_Beat_con_co_e0cc30d4.mp3');
 const TARGET_VOLUME = 0.42;
 const FADE_OUT_MS = 650;
 const FADE_IN_MS = 1400;
