@@ -24,6 +24,22 @@ export default defineConfig(() => {
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
+        name: 'inject-absolute-og-urls',
+        transformIndexHtml(html: string): string {
+          const rawSiteUrl = (process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
+          if (!rawSiteUrl) return html;
+          const absoluteOgImage = `${rawSiteUrl}/assets/og-preview.png`;
+          const updated = html.replace(
+            /content="[^"]*assets\/og-preview\.png"/g,
+            `content="${absoluteOgImage}"`
+          );
+          return updated.replace(
+            '<meta property="og:type" content="website" />',
+            `<meta property="og:url" content="${rawSiteUrl}/" />\n    <meta property="og:image:secure_url" content="${absoluteOgImage}" />\n    <meta property="og:type" content="website" />`
+          );
+        },
+      },
+      {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
